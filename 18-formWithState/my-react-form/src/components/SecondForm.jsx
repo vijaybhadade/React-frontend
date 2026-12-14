@@ -4,7 +4,7 @@ const initialFormData = {
   fullName: "",
   course: "",
   mode: "",
-
+  preferredPlatform: "",
   facilities: [],
   reason: "",
 };
@@ -15,23 +15,17 @@ const existingStudent = {
   mode: "offline",
   preferredPlatform: "",
   facilities: ["library"],
-  reason: "This is very guidancefull coaching classes!"
+  reason: "This is very guidancefull coaching classes!",
 };
 
 const SecondForm = () => {
   const [formData, setFormData] = useState(initialFormData);
 
-  const handleFullName = (e) => {
+  const handleFieldChange = (field) => (e) => {
+    const value = e.target.value;
     setFormData((prev) => ({
       ...prev,
-      fullName: e.target.value,
-    }));
-  };
-
-  const handleCourse = (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      course: e.target.value,
+      [field]: value,
     }));
   };
 
@@ -44,7 +38,6 @@ const SecondForm = () => {
     }));
   };
 
-  // Toggle checkbox values inside the array
   const handleFacilities = (e) => {
     const { value, checked } = e.target;
     setFormData((prev) => ({
@@ -55,16 +48,9 @@ const SecondForm = () => {
     }));
   };
 
-  const handleReason = (e) => {
-    setFormData((prev) => ({
-      ...prev,
-      reason: e.target.value,
-    }));
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
-    const firstName = formData.fullName.trim().split(" ")[0];
+    const firstName = formData.fullName.trim().split(" ")[0] || "Student";
     alert(`Thank you ${firstName} for your response!`);
     setFormData(initialFormData);
   };
@@ -75,12 +61,12 @@ const SecondForm = () => {
 
   const handleEdit = () => {
     setFormData(existingStudent);
-  }
+  };
 
   return (
     <div className="flex justify-center items-center bg-blue-300 min-h-screen p-4">
       <form
-        className="border-2 border-slate-950 h-full w-full  max-w-xl bg-white mt-5 p-4 rounded-lg"
+        className="border-2 border-slate-950 w-full max-w-xl bg-white p-4 rounded-lg"
         onSubmit={handleSubmit}
       >
         <h2 className="text-3xl text-slate-800 font-bold flex justify-center">
@@ -98,8 +84,8 @@ const SecondForm = () => {
             value={formData.fullName}
             placeholder="Enter your full name..."
             required
-            onChange={handleFullName}
-            className="border border-blue-600 focus:outline-none  focus:ring-1 focus:ring-blue-200 text-slate-700 p-1.5 rounded-lg"
+            onChange={handleFieldChange("fullName")}
+            className="border border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-200 text-slate-700 p-1.5 rounded-lg"
           />
         </div>
 
@@ -112,7 +98,7 @@ const SecondForm = () => {
             id="course"
             value={formData.course}
             required
-            onChange={handleCourse}
+            onChange={handleFieldChange("course")}
             className="border border-blue-600 focus:border-blue-600 text-slate-700 w-60 p-1.5 rounded-lg"
           >
             <option value="">Choose Course</option>
@@ -149,30 +135,27 @@ const SecondForm = () => {
               Offline
             </label>
           </div>
-          {
-            formData.mode === "online" &&
-            (
-              <div className="flex flex-col">
-                <label className="font-semibold">Preferred Meeting Platform</label>
-                <select
-                  name="preferredPlatform"
-                  id="preferredPlatform"
-                  value={formData.preferredPlatform}
-                  required
-                  onChange={(e) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      preferredPlatform: e.target.value,
-                    }))
-                  } className="border border-blue-800 rounded-lg px-3 py-2  w-72 mt-2"  >preferredPlatform:
-                  <option value="">Choose Platform</option>
-                  <option value="Google Meet">Google Meet</option>
-                  <option value="Zoom">Zoom</option>
-                  <option value="Microsoft Teams">Microsoft Teams</option>
-                </select>
-              </div>
-            )
-          }
+
+          {formData.mode === "online" && (
+            <div className="flex flex-col mt-2">
+              <label htmlFor="preferredPlatform" className="font-semibold">
+                Preferred Meeting Platform
+              </label>
+              <select
+                name="preferredPlatform"
+                id="preferredPlatform"
+                value={formData.preferredPlatform}
+                required
+                onChange={handleFieldChange("preferredPlatform")}
+                className="border border-blue-800 rounded-lg px-3 py-2 w-72 mt-1"
+              >
+                <option value="">Choose Platform</option>
+                <option value="Google Meet">Google Meet</option>
+                <option value="Zoom">Zoom</option>
+                <option value="Microsoft Teams">Microsoft Teams</option>
+              </select>
+            </div>
+          )}
         </div>
 
         {/* Additional Facilities (Checkboxes) */}
@@ -207,12 +190,12 @@ const SecondForm = () => {
             value={formData.reason}
             placeholder="Write your reason..."
             required
-            onChange={handleReason}
+            onChange={handleFieldChange("reason")}
             className="border border-blue-600 focus:border-blue-600 text-slate-700 p-1.5 rounded-xl"
           />
         </div>
 
-        {/* Submit Button */}
+        {/* Action Buttons */}
         <div className="flex justify-center items-center mt-4 gap-3">
           <button
             type="submit"
@@ -223,14 +206,14 @@ const SecondForm = () => {
           <button
             type="button"
             onClick={handleClear}
-            className="border border-red-900 bg-red-500 text-white font-medium rounded-lg transition-transform  hover:bg-red-600 duration-150 active:scale-95 hover:cursor-pointer px-4 py-2"
+            className="border border-red-900 bg-red-500 text-white font-medium rounded-lg transition-transform hover:bg-red-600 duration-150 active:scale-95 hover:cursor-pointer px-4 py-2"
           >
             clear
           </button>
           <button
             type="button"
             onClick={handleEdit}
-            className="border border-blue-900 bg-blue-500 text-white font-medium rounded-lg transition-transform  hover:bg-blue-600 duration-150 active:scale-95 hover:cursor-pointer px-4 py-2"
+            className="border border-blue-900 bg-blue-500 text-white font-medium rounded-lg transition-transform hover:bg-blue-600 duration-150 active:scale-95 hover:cursor-pointer px-4 py-2"
           >
             Edit
           </button>

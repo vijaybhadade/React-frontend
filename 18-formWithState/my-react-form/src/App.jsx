@@ -1,12 +1,12 @@
 
 import './App.css'
-import SecondForm from "./components/SecondForm";
+import FormPage from "./components/FormPage";
 function App() {
   
 
   return (
     <>
-      <SecondForm/>
+      <FormPage/>
     </>
   )
 }
