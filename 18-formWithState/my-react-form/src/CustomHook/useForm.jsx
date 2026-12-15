@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-const useForm = (initialData, onSubmit) => {
+const useForm = (initialData) => {
   const initialRef = useRef(initialData);
   const [formData, setFormData] = useState(initialData);
 
@@ -17,13 +17,10 @@ const useForm = (initialData, onSubmit) => {
     setFormData(initialRef.current);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (onSubmit) {
-      onSubmit(formData);
-    } else {
-      console.log("Submitted data:", formData);
-    }
+    
+
     setFormData(initialRef.current);
   };
 
