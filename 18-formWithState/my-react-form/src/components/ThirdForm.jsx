@@ -76,6 +76,7 @@ const ThirdForm = () => {
                         onChange={handleChange}
                         className="border border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200 text-slate-700 p-2 rounded-lg disabled:bg-slate-100"
                     />
+                    
                 </div>
 
                 <div className="flex flex-col mt-4">

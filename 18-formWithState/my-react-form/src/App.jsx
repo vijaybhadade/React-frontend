@@ -1,13 +1,15 @@
 
 import './App.css'
-import FormPage from "./components/FormPage";
+import ExpenseForm from "./CustomHook/ExpenseForm";
+import IncomeForm from "./CustomHook/IncomeForm";
 function App() {
   
 
   return (
-    <>
-      <FormPage/>
-    </>
+    <div className="flex flex-row gap-3 justify-center items-center min-h-screen ">
+      <ExpenseForm/>
+      <IncomeForm/>
+    </div>
   )
 }
 
