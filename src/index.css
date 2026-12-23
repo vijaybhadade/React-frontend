@@ -1,1 +1,26 @@
 @import "tailwindcss";
+
+/* Light Theme */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #0f172a;
+  --card-color: #f1f5f9;
+  --border-color: #cbd5e1;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --bg-color: #0f172a;
+  --text-color: #f8fafc;
+  --card-color: #1e293b;
+  --border-color: #475569;
+}
+
+/* Apply global styles */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}

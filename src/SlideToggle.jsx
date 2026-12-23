@@ -14,7 +14,7 @@ const SlideToggle = () => {
           type="button"
           onClick={handleToggle}
           aria-pressed={toggle}
-          className={`relative h-7 w-15 rounded-lg transition-all duration-300  ${toggle ? "bg-blue-600" : "bg-slate-300"}`}
+          className={`relative h-7 w-15 hover:cursor-pointer rounded-lg transition-all duration-300  ${toggle ? "bg-blue-600" : "bg-slate-300"}`}
         >
           <span
             className={` absolute  h-7 w-7 left-1 rounded-full top-0  border-2 border-slate-500 bg-white transition-all duration-300 ${toggle ? "translate-x-7" : "translate-x-0"}`}

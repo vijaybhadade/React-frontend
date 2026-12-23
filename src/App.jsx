@@ -1,8 +1,8 @@
-import SlideToggle from "./SlideToggle";
+import ChangeTheme from "./component/ChangeTheme";
 const App = () => {
   return (
     <div>
-      <SlideToggle />
+      <ChangeTheme />
     </div>
   );
 };
